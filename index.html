@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khung ảnh Chu niên 53</title>
+<meta name="description" content="Chụp 3 tấm, nhận 1 ảnh story kỷ niệm Chu niên 53 GĐPT Đức Hạnh.">
+<meta property="og:title" content="Khung ảnh Chu niên 53">
+<meta property="og:description" content="Chụp 3 tấm, nhận 1 ảnh story kỷ niệm.">
+<meta name="theme-color" content="#1c6f3e">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf6e9;--green:#1c6f3e;--navy:#1c2c5b;--gold:#f8c044;--line:#d9d8bf}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#e7ead2;color:var(--navy);font:500 16px/1.45 Montserrat,system-ui,sans-serif;color-scheme:light;overflow:hidden}
+button{font:700 16px/1.2 Montserrat,system-ui,sans-serif;color:inherit;border:0;background:none;padding:0;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45}
+.main{background:var(--green);color:#fff;border-radius:14px;padding:14px 20px;width:100%;min-height:52px}
+.second{border:2px solid var(--green);color:var(--green);border-radius:14px;padding:12px 16px;width:100%;min-height:52px}
+#app{height:100vh;height:100dvh;max-width:520px;margin:auto;display:flex;flex-direction:column;background:var(--cream);position:relative}
+#stage{flex:1;position:relative;overflow:hidden;background:#e7ead2}
+#story{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background:#cfd9c4}
+#story.move{transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+.slot{position:absolute;left:118px;width:844px;height:475px;background:#dfe6f3;display:grid;place-items:center;color:#8fa0c8;font:800 150px/1 Montserrat,sans-serif;overflow:hidden}
+.slot canvas{position:absolute;inset:0;width:100%;height:100%}
+#cam{position:absolute;left:118px;width:844px;height:475px;object-fit:cover;background:#26304d}
+#cam.mirror{transform:scaleX(-1)}
+#frame,#result{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+#frame{pointer-events:none;-webkit-user-select:none;user-select:none}
+#result{-webkit-touch-callout:default}
+#count{position:absolute;left:118px;width:844px;height:475px;display:grid;place-items:center;font:800 300px/1 Montserrat,sans-serif;color:#fff;text-shadow:0 0 40px #1c2c5bcc;pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#flash.on{animation:fl .45s}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+#step{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:99px;padding:7px 16px;font-weight:700;font-size:15px;white-space:nowrap}
+.panel{padding:14px 18px 18px;background:var(--cream);border-top:1px solid var(--line)}
+h1{font-size:23px;line-height:1.2;margin:0 0 4px;font-weight:800;color:var(--green);text-wrap:balance}
+p{margin:0 0 12px;font-size:15px}
+#tip{margin:0 0 8px;text-align:center;font-size:14px}
+.row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#mini{width:56px;height:100px;border-radius:6px;display:block;box-shadow:0 0 0 1px var(--line)}
+#shut{width:76px;height:76px;border-radius:50%;background:var(--gold);border:6px solid #fff;box-shadow:0 0 0 4px var(--green)}
+#shut.stop{background:#fff;position:relative}
+#shut.stop::after{content:"Hủy";color:#b3261e}
+.row.rev{grid-template-columns:auto 1fr;gap:16px}
+.rev #shut,.rev .side{display:none}
+#rev{display:grid;gap:8px}
+#rev button{min-height:48px;padding:8px 14px}
+.side{justify-self:end;display:grid;gap:6px}
+.side button{border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:14px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two #share[hidden]+#save{grid-column:1/-1;background:var(--green);color:#fff}
+.re{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+.re button{border:1.5px solid var(--line);background:#fff;border-radius:10px;min-width:44px;padding:0 12px;font-size:14px}
+#msg{margin:10px 0 0;font-size:14px}
+.gap{margin-top:10px}
+.links{display:flex;justify-content:center;gap:28px;margin-top:4px}
+.links a,.links button{font:700 14px/44px Montserrat,system-ui,sans-serif;color:var(--green);text-decoration:underline}
+.two .second{padding:10px 8px;font-size:15px}
+@media (max-height:620px){.panel{padding:10px 16px 12px}#mini{width:42px;height:75px}#shut{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div id="story">
+      <div class="slot">1</div><div class="slot">2</div><div class="slot">3</div>
+      <video id="cam" playsinline muted autoplay hidden></video>
+      <img id="frame" alt="Khung ảnh kỷ niệm Chu niên 53, GĐPT Đức Hạnh" src="frame.png">
+      <div id="count" aria-live="assertive"></div>
+      <img id="result" alt="Ảnh đã ghép 3 tấm" hidden>
+    </div>
+    <div id="step" hidden></div>
+    <div id="flash"></div>
+  </div>
+
+  <section class="panel" id="pStart">
+    <h1>Chụp 3 tấm, nhận 1 ảnh story</h1>
+    <p>Ảnh chỉ được xử lý trên điện thoại của bạn, không gửi đi đâu.</p>
+    <button class="main" id="go">Bắt đầu chụp</button>
+  </section>
+
+  <section class="panel" id="pShoot" hidden>
+    <p id="tip"></p>
+    <div class="row" id="ctl">
+      <canvas id="mini" width="216" height="384" aria-label="Xem trước cả khung"></canvas>
+      <button id="shut" aria-label="Chụp"></button>
+      <div class="side"><button id="flip">Đổi camera</button><button id="timer"></button></div>
+      <div id="rev" hidden><button class="main" id="ok"></button><button class="second" id="redo">Chụp lại tấm này</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="pDone" hidden>
+    <div class="two"><button class="main" id="share">Chia sẻ</button><button class="second" id="save">Lưu ảnh</button></div>
+    <div class="re"><span>Chụp lại tấm</span><button data-re="0">1</button><button data-re="1">2</button><button data-re="2">3</button><button id="again">Cả 3 tấm</button></div>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <section class="panel" id="pErr" hidden>
+    <h1 id="eT"></h1>
+    <p id="e1" role="status"></p>
+    <button class="main" id="native">Chụp bằng camera của máy</button>
+    <div class="two gap"><button class="second" id="retry">Thử lại</button><button class="second" id="pick">Chọn ảnh có sẵn</button></div>
+    <div class="links"><a id="reload" target="_top">Tải lại trang</a><button id="copy">Sao chép link</button></div>
+  </section>
+
+  <section class="panel" id="pFile" hidden>
+    <h1 id="fT"></h1>
+    <p id="fP" role="status"></p>
+    <button class="main" id="fShot"></button>
+    <div class="two gap"><button class="second" id="fPick">Chọn ảnh có sẵn</button><button class="second" id="fBack"></button></div>
+  </section>
+  <input type="file" id="file" accept="image/*" hidden>
+  <input type="file" id="snap" accept="image/*" capture="user" hidden>
+</div>
+
+<script>
+{
+/* ===== CẤU HÌNH: đổi thiết kế thì chỉ cần sửa ở đây ===== */
+const SLOTS = [{x:118,y:208,w:844,h:475},{x:118,y:699,w:844,h:475},{x:118,y:1191,w:844,h:475}];
+const TIPS = ['Canh mọi người vào giữa khung rồi bấm nút vàng.','Đổi dáng nhé!','Đưa khuôn mặt lên nửa trên, phần dưới có hình minh họa.'];
+const TIMES = [3,5,10];
+const MIRROR_SAVED = false;            /* true: ảnh lưu lật giống lúc soi gương */
+const APP_URL = location.origin + location.pathname;
+const FILE_NAME = 'chu-nien-53.jpg';
+/* ======================================================== */
+const $ = i => document.getElementById(i);
+const W = 1080, H = 1920, stage = $('stage'), story = $('story'), cam = $('cam'), frame = $('frame');
+const slots = [...document.querySelectorAll('.slot')];
+let mode = 'start', cur = 0, single = false, busy = false, facing = 'user', t = 0, stream = null, byFile = false, blob = null, url = '', saver = null, opening = 0, counting = false, reviewing = false;
+const shots = [null,null,null];
+slots.forEach((e,i) => e.style.top = SLOTS[i].y + 'px');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function layout(anim){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  let k, x, y;
+  if (mode === 'shoot'){
+    const s = SLOTS[cur];
+    k = Math.min(w * .92 / s.w, h * .86 / s.h);
+    x = w/2 - k * (s.x + s.w/2);
+    y = h/2 - k * (s.y + s.h/2);
+    y = k*H > h ? Math.min(0, Math.max(h - k*H, y)) : (h - k*H)/2;
+  } else {
+    k = Math.min(w/W, h/H) * (mode === 'done' ? .97 : 1);
+    x = (w - k*W)/2; y = (h - k*H)/2;
+  }
+  story.classList.toggle('move', !!anim);
+  story.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')';
+}
+new ResizeObserver(() => layout(false)).observe(stage);
+
+function show(m){
+  mode = m;
+  $('pStart').hidden = m !== 'start'; $('pShoot').hidden = m !== 'shoot';
+  $('pDone').hidden = m !== 'done'; $('pErr').hidden = m !== 'err'; $('pFile').hidden = m !== 'file';
+  $('step').hidden = m !== 'shoot'; $('result').hidden = m !== 'done';
+  cam.hidden = m !== 'shoot';
+  if (m === 'shoot'){
+    const s = SLOTS[cur];
+    review(false);
+    cam.style.top = $('count').style.top = s.y + 'px';
+    $('step').textContent = 'Tấm ' + (cur+1) + ' / 3';
+    $('tip').textContent = TIPS[cur];
+    drawMini();
+  }
+  layout(true);
+}
+
+function review(v){
+  reviewing = v;
+  $('ctl').classList.toggle('rev', v); $('rev').hidden = !v;
+  if (v){
+    $('tip').textContent = 'Bạn ưng tấm này chưa?';
+    $('ok').textContent = single || cur === 2 ? 'Ưng rồi, ghép ảnh' : 'Ưng rồi, chụp tấm ' + (cur+2);
+  }
+}
+const alive = () => { const v = stream && stream.getVideoTracks()[0]; return !!v && v.readyState === 'live'; };
+async function resumeCam(){ if (alive()){ show('shoot'); cam.play().catch(() => {}); } else await begin(); }
+
+function stop(){ if (stream) stream.getTracks().forEach(x => x.stop()); stream = null; cam.srcObject = null; }
+
+async function openCam(){
+  const id = ++opening;
+  stop();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw {name:'Unsupported'};
+  let s;
+  try { s = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:facing}, width:{ideal:1920}, height:{ideal:1440}}}); }
+  catch (e){
+    if (/NotAllowed|Security|NotFound/.test(e.name)) throw e;
+    s = await navigator.mediaDevices.getUserMedia({audio:false, video:true});
+  }
+  if (id !== opening){ s.getTracks().forEach(x => x.stop()); return; }
+  stream = s; cam.srcObject = s;
+  const real = s.getVideoTracks()[0].getSettings().facingMode;
+  cam.classList.toggle('mirror', (real || facing) !== 'environment');
+  await cam.play().catch(() => {});
+}
+
+const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA), INAPP = /Zalo|FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(UA);
+let tries = 0;
+function fail(e){
+  const n = e && e.name; tries++;
+  $('eT').textContent = n === 'NotFoundError' ? 'Không tìm thấy camera' : n === 'NotReadableError' ? 'Camera đang bận' : tries > 1 ? 'Camera vẫn đang bị chặn' : 'Chưa mở được camera';
+  $('e1').textContent =
+    n === 'NotFoundError' ? 'Bạn có thể chọn ảnh có sẵn trong máy.'
+    : n === 'NotReadableError' ? 'Đóng ứng dụng khác đang dùng camera rồi bấm Thử lại.'
+    : n === 'Timeout' ? 'Nếu máy đang hỏi quyền camera, hãy bấm Cho phép.'
+    : INAPP || n === 'Unsupported' ? 'Ứng dụng này chặn camera của trang. Bấm nút xanh để chụp, hoặc sao chép link rồi mở bằng ' + (IOS ? 'Safari.' : 'Chrome.')
+    : IOS ? 'Bấm nút xanh để chụp ngay. Hoặc bấm biểu tượng cạnh địa chỉ web, vào Cài đặt trang web, cho phép Camera, rồi tải lại trang.'
+    : 'Bấm nút xanh để chụp ngay. Hoặc bấm biểu tượng cạnh địa chỉ web, vào Quyền, bật Camera, rồi tải lại trang.';
+  show('err');
+}
+
+async function begin(){
+  if (busy) return;
+  busy = true; byFile = false;
+  const label1 = 'Đang mở camera, bấm Cho phép nếu được hỏi';
+  $('go').disabled = $('retry').disabled = true; $('go').textContent = label1; $('retry').textContent = 'Đang thử...';
+  if (mode === 'err') $('e1').textContent = label1 + '.';
+  const p = openCam(); let timer;
+  try {
+    await Promise.race([p, new Promise((_, no) => timer = setTimeout(() => no({name:'Timeout'}), 12000))]);
+    tries = 0; show('shoot');
+  } catch (e){
+    if (mode === 'err') await wait(500);
+    fail(e);
+    if (e && e.name === 'Timeout') p.then(() => { if (mode === 'err' && alive()){ tries = 0; show('shoot'); } }, () => {});
+  }
+  clearTimeout(timer);
+  $('go').disabled = $('retry').disabled = false; $('go').textContent = 'Bắt đầu chụp'; $('retry').textContent = 'Thử lại';
+  busy = false;
+}
+
+/* Chụp bằng ứng dụng camera của máy: không cần cấp quyền cho trang */
+function fileStep(note){
+  opening++; stop(); byFile = true;
+  $('fT').textContent = 'Tấm ' + (cur+1) + ' / 3';
+  $('fP').textContent = note || (cur === 2 ? 'Xoay ngang điện thoại. Đưa khuôn mặt lên nửa trên vì phần dưới có hình minh họa.' : 'Xoay ngang điện thoại để ảnh vừa khung.');
+  $('fShot').textContent = 'Chụp tấm ' + (cur+1);
+  $('fBack').textContent = 'Chụp lại tấm ' + cur; $('fBack').hidden = single || cur === 0;
+  show('file');
+}
+
+function cover(src, sw, sh, flip){
+  const s = SLOTS[cur], c = document.createElement('canvas');
+  c.width = s.w; c.height = s.h;
+  const g = c.getContext('2d'), k = Math.max(s.w/sw, s.h/sh);
+  if (flip){ g.translate(s.w,0); g.scale(-1,1); }
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(src, (s.w - sw*k)/2, (s.h - sh*k)/2, sw*k, sh*k);
+  return c;
+}
+
+function put(c){
+  shots[cur] = c;
+  const e = slots[cur], old = e.querySelector('canvas');
+  if (old) old.remove();
+  e.append(c);
+}
+
+async function next(){
+  if (!single && cur < 2){ cur++; await resumeCam(); return; }
+  single = false; stop(); await finish();
+}
+
+async function shoot(){
+  if (counting){ counting = false; return; }
+  if (busy || reviewing) return;
+  if (!cam.videoWidth){ $('tip').textContent = 'Camera đang khởi động, chờ một chút nhé.'; return; }
+  busy = counting = true; lock(true);
+  $('shut').classList.add('stop'); $('shut').setAttribute('aria-label','Hủy đếm ngược');
+  for (let n = TIMES[t]; n > 0 && counting; n--){
+    $('count').textContent = n;
+    for (let i = 0; i < 10 && counting; i++) await wait(100);
+  }
+  const go = counting && mode === 'shoot' && alive() && cam.videoWidth;
+  counting = false; $('count').textContent = '';
+  $('shut').classList.remove('stop'); $('shut').setAttribute('aria-label','Chụp');
+  if (go){
+    put(cover(cam, cam.videoWidth, cam.videoHeight, MIRROR_SAVED && cam.classList.contains('mirror')));
+    cam.hidden = true; drawMini();
+    $('flash').classList.remove('on'); void $('flash').offsetWidth; $('flash').classList.add('on');
+    review(true);
+  }
+  lock(false); busy = false;
+}
+function lock(v){ ['flip','timer'].forEach(i => $(i).disabled = v); }
+
+function paint(g, w){
+  const k = w / W;
+  g.setTransform(k,0,0,k,0,0);
+  g.fillStyle = '#dfe6f3'; g.fillRect(0,0,W,H);
+  SLOTS.forEach((s,i) => { if (shots[i]) g.drawImage(shots[i], s.x, s.y, s.w, s.h); });
+  g.drawImage(frame, 0, 0, W, H);
+}
+function drawMini(){
+  const g = $('mini').getContext('2d'); paint(g, 216);
+  if (!shots[cur] || mode === 'shoot' && !cam.hidden){ const s = SLOTS[cur]; g.strokeStyle = '#f8a800'; g.lineWidth = 22; g.strokeRect(s.x, s.y, s.w, s.h); }
+}
+
+async function finish(){
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  await frame.decode().catch(() => {});
+  paint(c.getContext('2d'), W);
+  blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .93));
+  url = c.toDataURL('image/jpeg', .93);
+  $('result').src = url;
+  const ok = canShare();
+  $('share').hidden = !ok;
+  $('msg').textContent = ok ? 'Bấm Chia sẻ, chọn Facebook, rồi chọn Tin (Story).' : 'Lưu ảnh về máy, rồi mở Facebook và đăng vào Tin (Story).';
+  show('done');
+}
+const asFile = () => new File([blob], FILE_NAME, {type:'image/jpeg'});
+function canShare(){ try { return !!(navigator.canShare && navigator.canShare({files:[asFile()]})); } catch (e){ return false; } }
+async function share(){
+  try { await navigator.share({files:[asFile()]}); }
+  catch (e){ if (e.name !== 'AbortError') $('msg').textContent = 'Máy này không chia sẻ trực tiếp được. Nhấn giữ vào ảnh phía trên để lưu.'; }
+}
+async function save(){
+  try {
+    if (saver) { await saver.save({filename:FILE_NAME, data:blob}); }
+    else if (/iPhone|iPad|iPod/.test(navigator.userAgent) && canShare()) { await share(); return; }
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = FILE_NAME; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+    $('msg').textContent = 'Nếu chưa thấy ảnh trong máy, nhấn giữ vào ảnh phía trên rồi chọn Lưu.';
+  } catch (e){ $('msg').textContent = 'Chưa lưu được. Nhấn giữ vào ảnh phía trên rồi chọn Lưu.'; }
+}
+
+function reset(){ shots.fill(null); slots.forEach(e => { const c = e.querySelector('canvas'); if (c) c.remove(); }); cur = 0; single = false; }
+const resume = () => { if (byFile) fileStep(); else begin(); };
+
+$('go').onclick = begin;
+$('retry').onclick = begin;
+$('shut').onclick = shoot;
+$('ok').onclick = async () => { if (busy || !reviewing) return; reviewing = false; await next(); };
+$('redo').onclick = async () => { if (busy || !reviewing) return; reviewing = false; shots[cur] = null; await resumeCam(); };
+$('flip').onclick = async () => { if (busy) return; busy = true; facing = facing === 'user' ? 'environment' : 'user'; try { await openCam(); } catch (e){ fail(e); } busy = false; };
+const label = () => $('timer').textContent = 'Hẹn giờ ' + TIMES[t] + 's';
+$('timer').onclick = () => { t = (t+1) % TIMES.length; label(); }; label();
+$('share').onclick = share;
+$('save').onclick = save;
+$('again').onclick = () => { reset(); resume(); };
+document.querySelectorAll('[data-re]').forEach(b => b.onclick = () => { cur = +b.dataset.re; single = true; resume(); });
+
+const openSnap = () => $('snap').click(), openPick = () => $('file').click();
+$('native').onclick = openSnap; $('fShot').onclick = openSnap;
+$('pick').onclick = openPick; $('fPick').onclick = openPick;
+$('fBack').onclick = () => { cur--; fileStep(); };
+$('reload').href = APP_URL;
+$('reload').onclick = e => { e.preventDefault(); location.reload(); };
+$('copy').onclick = async () => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(APP_URL); ok = true; }
+  catch (e){
+    const a = document.createElement('textarea'); a.value = APP_URL; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a);
+    a.focus(); a.setSelectionRange(0, 999); try { ok = document.execCommand('copy'); } catch (x){} a.remove();
+  }
+  $('copy').textContent = ok ? 'Đã sao chép' : 'Chưa sao chép được';
+};
+function gotFile(ev){
+  const f = ev.target.files[0]; ev.target.value = '';
+  if (!f) return;
+  const im = new Image(), u = URL.createObjectURL(f);
+  im.onload = async () => {
+    put(cover(im, im.naturalWidth, im.naturalHeight, false)); URL.revokeObjectURL(u);
+    byFile = true;
+    if (single || cur === 2){ single = false; opening++; stop(); await finish(); return; }
+    cur++; fileStep();
+  };
+  im.onerror = () => { URL.revokeObjectURL(u); fileStep('Không đọc được ảnh này, bạn chụp hoặc chọn ảnh khác nhé.'); };
+  im.src = u;
+}
+$('file').onchange = gotFile; $('snap').onchange = gotFile;
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || mode !== 'shoot' || busy || reviewing) return;
+  const v = stream && stream.getVideoTracks()[0];
+  if (!v || v.readyState === 'ended' || v.muted) begin(); else cam.play().catch(() => {});
+});
+layout(false);
+}
+</script>
+</body>
+</html>
